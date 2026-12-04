@@ -31,3 +31,22 @@ jobs:
           path: _site
       - uses: actions/deploy-pages@v4
         id: pages
+      - name: Verify files on the public Pages URL
+        env:
+          PAGES_URL: ${{ steps.pages.outputs.page_url }}
+        run: |
+          set -euo pipefail
+          downloaded="$(mktemp)"
+          trap 'rm -f "$downloaded"' EXIT
+          while IFS= read -r -d '' path; do
+            relative="${path#_site/}"
+            route="$relative"
+            case "$route" in
+              index.html) route="" ;;
+              */index.html) route="${route%index.html}" ;;
+            esac
+            curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 3 \
+              --max-time 15 --output "$downloaded" "${PAGES_URL%/}/$route"
+            cmp "$path" "$downloaded"
+            printf 'HTTP 200 and matching file: %s\n' "${PAGES_URL%/}/$route"
+          done < <(find _site -type f -print0)
