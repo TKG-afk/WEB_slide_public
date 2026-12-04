@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WEB Slide Studio 教材一覧</title>
+<link rel="stylesheet" href="./style.css">
+<script src="./script.js" defer></script>
+</head>
+<body>
+<main>
+<h1>授業教材</h1>
+<div class="filters">
+<label>キーワード<input type="search" id="query" placeholder="教材名・学年・カテゴリ"></label>
+<label>授業カテゴリ<select id="category"><option value="">すべて</option></select></label>
+<label>対象学年<select id="grade"><option value="">すべて</option></select></label>
+<label>並べ替え<select id="sort"><option value="updated">更新日が新しい順</option><option value="created">作成日が新しい順</option></select></label>
+</div>
+<p id="status" role="status">読み込み中</p>
+<ul id="catalog"></ul>
+</main>
+</body>
+</html>
